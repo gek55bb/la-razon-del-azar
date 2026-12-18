@@ -4,6 +4,10 @@ Aquí está el código de las simulaciones de cada video del canal [La Razón de
 
 Cada cuaderno se abre en Google Colab con un clic, sin instalar nada. Cambia los números, corre las celdas y mira qué pasa.
 
+## Páginas para practicar
+
+[Probabilidad desde cero](https://gek55bb.github.io/la-razon-del-azar/web/probabilidad-desde-cero/): lecciones cortas con dados, bolsas y diagramas que mueves tú, un laboratorio para simular y un examen al final. Funciona en el navegador, sin cuenta, y tu avance se queda guardado en tu equipo.
+
 ## Series
 
 ### Transformaciones lineales: Y = aX + b
