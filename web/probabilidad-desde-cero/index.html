@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Probabilidad desde cero · La Razón del Azar</title>
+<meta name="description" content="Curso interactivo y gratuito de probabilidad en español. Apuesta, tira dados y monedas, y descubre por qué sale lo que sale. De La Razón del Azar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243A">
+<meta property="og:title" content="Probabilidad desde cero">
+<meta property="og:description" content="Curso interactivo de probabilidad en español: apuesta, tira los dados y descubre por qué sale lo que sale.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310243A'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Georgia,serif' font-size='44' fill='%23C3CFDB'%3E%CE%A9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:ital,wght@0,400;0,500;0,700;1,600;1,700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:dark;--bg:#10243A;--bg2:#0B1A2B;--ink:#F4F7FA;--soft:#93A6B8;--line:#2B4C68;--panel:#183B56;--field:#14304A;--blue:#35C5C5;--onblue:#08202B;--amber:#FFBE50;--cel:#8CC8F2;--red:#FF7A6B;--plata:#C3CFDB}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg) radial-gradient(1200px 600px at 70% -10%,#1d4767 0,transparent 60%) no-repeat;color:var(--ink);font:18px/1.55 "Exo 2",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:700;text-wrap:balance}
+h1,h2{font-family:Orbitron,"Exo 2",sans-serif;font-weight:800;letter-spacing:.01em}
+h1{font-size:clamp(32px,5.4vw,50px)}h2{font-size:clamp(23px,3.4vw,32px)}h3{font-size:20px}
+p{margin:0 0 14px;max-width:64ch}
+b{font-style:italic;color:var(--cel)}
+a{color:var(--blue)}
+svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+.field{background:linear-gradient(180deg,var(--field),var(--bg2));border-block:1px solid var(--line)}
+#hero.field{background:linear-gradient(transparent 0 0),repeating-linear-gradient(90deg,transparent 0 59px,rgba(140,200,242,.07) 59px 60px),repeating-linear-gradient(0deg,transparent 0 59px,rgba(140,200,242,.07) 59px 60px),linear-gradient(180deg,transparent,var(--bg2));border-top:0}
+button,.btn{font:600 16px/1.2 "Exo 2",system-ui,sans-serif;min-height:46px;padding:10px 18px;border-radius:12px;border:2px solid var(--plata);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.btn:hover{background:var(--panel)}
+.main{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.main:hover{background:var(--blue);filter:brightness(1.1)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* marca */
+#marca{display:flex;align-items:center;gap:14px;max-width:1160px;margin:auto;padding:14px max(5vw,16px) 0}
+#marca a{color:var(--plata);text-decoration:none;font:600 15px "Exo 2",sans-serif}
+#marca .logo{display:flex;align-items:center;gap:10px;font:800 15px Orbitron,sans-serif;letter-spacing:.06em;color:var(--ink);flex:1}
+#marca .logo i{font:400 26px/1 Georgia,serif;font-style:normal;color:var(--plata)}
+#marca a:hover{color:var(--blue)}
+/* inicio */
+#hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
+#hero p{font-size:19px;margin-block:18px 24px;color:var(--plata)}
+.dice{display:flex;gap:18px;align-items:center;justify-content:center;padding:6px 0 18px}
+.dice svg{width:clamp(84px,13vw,132px);height:auto}
+.dice svg:first-child{transform:rotate(-8deg)}.dice svg:nth-child(2){transform:rotate(7deg)}
+#mapa .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(28px,6vw,80px)}
+#mapa ol{list-style:none;padding:0;margin:0}
+#mapa li{position:relative}
+#mapa li:not(:last-child)::before{content:"";position:absolute;left:31px;top:44px;bottom:-16px;width:6px;background:var(--line);z-index:1}
+#mapa li.ok:not(:last-child)::before{background:var(--blue)}
+#mapa li a{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:12px 16px 12px 6px;border-radius:18px;color:inherit;text-decoration:none}
+#mapa li i{position:relative;z-index:2;width:56px;height:56px;border-radius:50%;border:3px solid var(--plata);background:var(--bg);display:grid;place-items:center;font:800 20px Orbitron,sans-serif;font-style:normal}
+#mapa li.ok i{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+#mapa li.aqui a{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+#mapa li.aqui i{border-color:var(--amber);color:var(--amber)}
+#mapa li.aqui .st{color:var(--amber)}
+#mapa li a:hover h3{text-decoration:underline}
+#mapa li p{margin:4px 0 0;font-size:16px;color:var(--soft)}
+#mapa dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;margin:0;align-items:center}#mapa dd{margin:0}
+.fase{justify-self:start;display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:20px;font-size:15px;font-weight:700;font-style:italic;background:var(--amber);color:#2a1a00}
+#mapa .fase{margin:0}
+.f1{background:var(--blue);color:var(--onblue)}.f2{background:var(--plata);color:var(--bg)}.f3{background:var(--cel);color:#0b2235}
+.st{font-size:14px;font-weight:600;color:var(--blue);white-space:nowrap}
+#luego ul{margin:20px 0 0;padding:0;list-style:none;columns:2 300px;column-gap:40px}
+#luego li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--line);color:var(--plata)}
+#luego li b{color:var(--ink);font-style:normal}
+footer{font-size:15px;color:var(--soft)}footer p{max-width:none}
+/* lección */
+#top{background:var(--bg2);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+#top .in{display:flex;align-items:center;gap:16px;max-width:820px}
+#top b{flex:1;font:700 16px Orbitron,sans-serif;color:var(--ink);font-style:normal}
+#cuenta{color:var(--soft);font-variant-numeric:tabular-nums}
+#bar{display:flex;gap:5px;max-width:820px;margin:auto;padding:4px 16px 0}
+#bar button{flex:1;min-height:30px;padding:0;border:0;border-radius:6px;background:linear-gradient(var(--line),var(--line)) center/100% 8px no-repeat;opacity:1}
+#bar .on{background-image:linear-gradient(var(--blue),var(--blue))}
+#bar [aria-current]{background-size:100% 14px}
+#vista{min-height:100vh;display:flex;flex-direction:column}#paso{flex:1;width:100%;max-width:820px;margin:0 auto;padding:clamp(24px,4vw,44px) 16px 120px}
+#paso h2{margin-bottom:14px;outline:0}
+#nav{position:sticky;bottom:0;background:var(--bg2);border-top:1px solid var(--line);padding:12px 16px}
+#nav div{max-width:788px;margin:auto;display:flex;gap:12px}#nav span{flex:1}
+#aviso{max-width:788px;margin:0 auto 8px;font-size:15px;font-weight:600;color:var(--amber)}#aviso:empty{display:none}
+#salta{border-color:transparent;text-decoration:underline;font-weight:400;padding-inline:8px;color:var(--soft)}
+.fb,.ya,.pistas div,.goal{scroll-margin-block:20px 140px}
+.bol{display:flex;gap:10px;margin:0 0 16px}.bol i{width:40px;height:40px;border-radius:50%;border:3px solid var(--blue)}.bol .on{background:var(--blue)}
+.bolsa{display:grid;grid-template-columns:repeat(5,minmax(0,44px));gap:10px;justify-content:center;padding:26px 14px 18px;max-width:320px;margin:0 auto 18px;border:4px solid var(--plata);border-top-style:dashed;border-radius:14px 14px 60px 60px;background:var(--bg2)}
+.bolsa i{aspect-ratio:1;border-radius:50%;background:#3a5874}.bolsa .on{background:var(--amber);box-shadow:0 0 12px rgba(255,190,80,.45)}
+.med{height:54px}.med u{position:absolute;left:50%;inset-block:0;border-left:4px dashed var(--amber)}
+.vis{margin-bottom:18px}
+.pasos{margin:0;padding:0 0 0 26px}.pasos li{padding:6px 0 6px 4px;color:var(--soft)}.pasos li::marker{font-weight:700}.pasos .ya{color:var(--ink);font-size:19px}
+.gente{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.gente>*{border:3px solid var(--line);border-radius:14px;background:#2a4a66;padding:4px 4px 0;min-height:0;overflow:hidden;display:block}.gente svg{width:100%}
+.gente .on{border-color:var(--blue);background:#1f5d6a}.gente .off{opacity:.35}.gente button:disabled{opacity:1}
+.lista .on{background:var(--blue);color:var(--onblue)}.lista .off{opacity:.4}
+.pistas div:not(.grid){background:var(--panel);border-left:4px solid var(--amber);border-radius:14px;padding:14px 16px;margin:0 0 12px}.pistas .grid{margin-top:12px}
+.llevas{padding:0;list-style:none;margin:0 0 24px}.llevas li{background:var(--panel);border-left:4px solid var(--blue);border-radius:14px;padding:16px 18px;margin-bottom:10px;font-size:19px}
+.w{margin-top:22px}
+.opts{display:grid;gap:10px}
+.opts button{justify-content:flex-start;text-align:left;padding:14px 18px;font-weight:500;line-height:1.4;border-color:var(--line);background:var(--bg2)}
+.opts button:hover{border-color:var(--plata)}
+.opts .sel{background:var(--panel);border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
+.opts .no{border-color:var(--red);color:var(--red)}
+.opts .si{background:var(--blue);border-color:var(--blue);color:var(--onblue);opacity:1}
+.fb{margin-top:16px;min-height:28px}.fb b{color:var(--blue)}.fb.mal b{color:var(--red)}
+.sim{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,24px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0 0}
+.stats div{font-size:14px;color:var(--soft);line-height:1.35}.stats b{display:block;font:700 26px Orbitron,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.last{min-height:68px;display:flex;gap:12px;justify-content:center;align-items:center;margin-bottom:12px}
+.last svg{width:60px;height:60px}
+.cols{display:flex;gap:clamp(3px,1vw,12px);height:210px;align-items:stretch;border-bottom:2px solid var(--plata)}
+.cols div{flex:1;position:relative}
+.cols i{position:absolute;bottom:0;inset-inline:0;background:var(--blue);border-radius:5px 5px 0 0}
+.cols u{position:absolute;inset-inline:-2px;border-top:3px dashed var(--amber)}
+.labs{display:flex;gap:clamp(3px,1vw,12px);margin-bottom:14px}.labs span{flex:1;text-align:center;font-size:14px;line-height:1.25;padding-top:6px}
+.labs b{display:block;font-variant-numeric:tabular-nums;font-style:normal;color:var(--ink)}
+.note{font-size:15px;margin:12px 0 0;color:var(--soft)}
+.field .note{color:var(--ink)}
+.goal{font-weight:700;font-style:italic;margin-bottom:14px;color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:500px;margin:auto}
+.grid>*{aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.grid button,.grid .c{min-height:0;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--bg2);font-size:15px;font-variant-numeric:tabular-nums}
+.grid .on{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.grid svg{width:78%}
+.seg button[aria-pressed=true]{background:var(--plata);color:var(--bg)}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue);margin:0}
+input[type=text]{font:600 18px "Exo 2",sans-serif;height:46px;width:150px;padding:0 14px;border:2px solid var(--plata);border-radius:12px;background:var(--bg2);color:var(--ink)}
+details{margin-top:24px;border:2px solid var(--line);border-radius:14px;background:var(--bg2)}
+summary{cursor:pointer;padding:13px 18px;font-weight:700;font-style:italic;color:var(--cel)}
+details>div{padding:4px 18px 8px;overflow-wrap:break-word}details h3{font-size:18px;margin:14px 0 6px;color:var(--amber)}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.big{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px 20px;margin:20px 0}
+.tira{position:relative;height:44px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;margin:4px 0 14px;overflow:hidden}
+.tira i{position:absolute;inset-block:0;transition:left .15s,width .15s}
+.lista{display:flex;flex-wrap:wrap;gap:10px;min-height:52px;margin-top:16px}.lista span{border:2px solid var(--blue);border-radius:10px;padding:8px 14px;font-weight:600}
+.moneda{padding:8px;border-radius:50%;border-color:transparent;background:none}.moneda svg{width:96px;height:96px}
+.teclas{font-size:14px;color:var(--soft);margin:10px 0 0}
+kbd{font:600 13px "Exo 2",sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 6px;color:var(--plata)}
+#borrar{min-height:0;padding:6px 12px;font-size:14px;border-color:var(--line);color:var(--soft)}
+@media(max-width:760px){#hero .in,#mapa .in{grid-template-columns:minmax(0,1fr)}.gente{grid-template-columns:repeat(4,minmax(0,1fr))}#marca .yt{display:none}}
+@media(max-width:420px){.grid{gap:3px}.grid button,.grid .c{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.pop svg{animation:pop .28s}@keyframes pop{from{transform:rotate(-70deg) scale(.6)}}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="inicio">
+ <header id="marca"><span class="logo"><i>Ω</i>LA RAZÓN DEL AZAR</span><a class="yt" href="https://www.youtube.com/@LaRazonDelAzar">Canal de YouTube</a><a href="https://github.com/gek55bb/la-razon-del-azar">Código</a></header>
+ <section id="hero" class="band field"><div class="in">
+  <div>
+   <h1>Probabilidad desde cero</h1>
+   <p>Apuesta, tira los dados y descubre por qué sale lo que sale. Vas paso a paso, y la fórmula llega cuando ya entendiste la idea.</p>
+   <div class="row"><a class="btn main" id="empezar" href="#leccion-1">Empezar la lección 1</a><a class="btn" href="#laboratorio">Ir al laboratorio</a></div>
+  </div>
+  <div id="heroSim"></div>
+ </div></section>
+ <section id="mapa" class="band"><div class="in">
+  <div><h2>Capítulo 1: qué es una probabilidad</h2>
+  <p style="margin-top:12px">Ve en orden, de arriba hacia abajo. Basta con saber fracciones y porcentajes. Tu avance se guarda en este navegador y no se manda a ningún lado.</p>
+  <h3 style="margin:26px 0 14px">Qué haces en cada lección</h3>
+  <dl><dt class="fase f0">Apuesta</dt><dd>Di lo que crees, aunque no sepas.</dd><dt class="fase f1">Prueba</dt><dd>Tira, mueve y mira qué pasa.</dd><dt class="fase f2">Entiende</dt><dd>La explicación, parte por parte.</dd><dt class="fase f3">Practica</dt><dd>Resuelve tú. Si hay que calcular, tienes pistas.</dd></dl>
+  <p class="teclas">En las lecciones puedes avanzar con <kbd>Enter</kbd> o <kbd>→</kbd> y regresar con <kbd>←</kbd>.</p></div>
+  <ol id="lista"></ol>
+ </div></section>
+ <section id="luego" class="band field"><div class="in">
+  <h2>Lo que sigue en el curso</h2>
+  <p style="margin-top:12px">Estos capítulos todavía no están hechos. Van en este orden porque cada uno usa el anterior. Mientras, en el <a href="https://www.youtube.com/@LaRazonDelAzar">canal</a> ya hay series de varianza y de transformaciones de variables aleatorias.</p>
+  <ul>
+   <li><b>2. Contar sin hacer la lista.</b> Permutaciones y combinaciones.</li>
+   <li><b>3. Cuando ya sabes algo.</b> Probabilidad condicional e independencia.</li>
+   <li><b>4. Cambiar de opinión con datos.</b> Teorema de Bayes.</li>
+   <li><b>5. Ponerle números al azar.</b> Variables aleatorias.</li>
+   <li><b>6. Centro y dispersión.</b> Esperanza y varianza.</li>
+   <li><b>7. Los modelos más usados.</b> Binomial, Poisson, exponencial y normal.</li>
+   <li><b>8. Por qué aparece la campana.</b> Grandes números y teorema del límite central.</li>
+  </ul>
+ </div></section>
+ <footer class="band"><div class="in"><p>Hecho por <a href="https://www.youtube.com/@LaRazonDelAzar">La Razón del Azar</a>. Las simulaciones usan los números pseudoaleatorios del navegador. Inspirado en <a href="https://seeing-theory.brown.edu/es.html">Seeing Theory</a>, de la Universidad Brown; el texto y el código son propios y están en <a href="https://github.com/gek55bb/la-razon-del-azar">GitHub</a>.</p><button id="borrar">Borrar mi avance</button></div></footer>
+</main>
+<main id="vista" hidden>
+ <div id="top"><div class="in"><a class="btn" href="#inicio">Salir</a><b id="nombre"></b><span id="cuenta"></span></div></div>
+ <nav id="bar" aria-label="Pasos de la lección"></nav>
+ <div id="paso"></div>
+ <div id="nav"><p id="aviso" aria-live="polite"></p><div><button id="atras">Atrás</button><span></span><button id="salta">Saltar</button><button id="sigue" class="main">Continuar</button></div></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s), R=String.raw, rnd=n=>Math.floor(Math.random()*n);
+const KEY='proba0-v1';
+let S={done:{},step:{},bet:{},best:null};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const tex=(s,d)=>window.katex?katex.renderToString(s,{displayMode:d,throwOnError:false}):'<code>'+s+'</code>';
+const m=s=>s.replace(/\$\$([^$]+)\$\$/g,(_,a)=>tex(a,true)).replace(/\$([^$]+)\$/g,(_,a)=>tex(a,false));
+const pct=(x,d=1)=>(100*x).toFixed(d)+'%', num=x=>x.toLocaleString('es-MX');
+
+/* dibujos: dado ámbar y dado turquesa, como en los videos */
+const P={1:[[50,50]],2:[[28,28],[72,72]],3:[[26,26],[50,50],[74,74]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[27,27],[73,27],[50,50],[27,73],[73,73]],6:[[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]]};
+const AM='#FFBE50',AZ='#35C5C5';
+const die=(n,c=AM)=>`<svg viewBox="0 0 104 108" role="img" aria-label="Dado con ${n}"><rect x="5" y="9" width="96" height="96" rx="20" fill="#000" opacity=".35"/><rect x="2" y="2" width="96" height="96" rx="20" fill="${c}"/><path d="M22 6H78Q94 6 94 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>${P[n].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#10243A"/>`).join('')}</svg>`;
+const coin=a=>`<svg viewBox="0 0 100 104" role="img" aria-label="${a?'Águila':'Sol'}"><circle cx="51" cy="54" r="48" fill="#000" opacity=".35"/><circle cx="50" cy="50" r="48" fill="${a?'#8d98a6':'#c9871a'}"/><circle cx="50" cy="50" r="36" fill="${a?'#dfe6ee':'#ffd76a'}"/>${a?'':[...Array(12)].map((_,i)=>`<path d="M50 18v7" stroke="#7a4a00" stroke-width="4" stroke-linecap="round" transform="rotate(${i*30} 50 50)"/>`).join('')}<text x="50" y="62" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="800" font-size="${a?34:30}" fill="${a?'#2b3542':'#7a4a00'}">${a?'A':'S'}</text></svg>`;
+
+/* simulador de barras: labels, probs, tirar()->índice, cara()->html */
+function barras(el,o,done=()=>{}){
+ const N=o.labels.length; let c,n,last;
+ el.innerHTML=`<div class="${o.hero?'':'sim'}">${o.goal?`<p class="goal">${o.goal}</p>`:''}<div class="last"></div><div class="cols"></div><div class="labs"></div><div class="row">${(o.btn||[1,10,100,1000]).map(k=>`<button data-k="${k}">${k==1?'Tirar':'Tirar '+num(k)}</button>`).join('')}<button data-k="0">Reiniciar</button></div><p class="note" aria-live="polite"></p></div>`;
+ if(o.hero)$('.last',el).className='dice';
+ const L=$('.last,.dice',el);
+ const draw=()=>{
+  const ver=!o.meta||n>=o.meta, f=c.map(x=>n?x/n:0), top=Math.max(...f,...(ver?o.probs:[0]),.05)*1.12;
+  L.innerHTML=last||'';
+  $('.cols',el).innerHTML=f.map((x,i)=>`<div><i style="height:${100*x/top}%"></i>${ver?`<u style="bottom:${100*o.probs[i]/top}%"></u>`:''}</div>`).join('');
+  $('.labs',el).innerHTML=o.labels.map((l,i)=>`<span>${l}${N<7?`<b>${n?pct(f[i]):'–'}</b>`:''}</span>`).join('');
+  $('.note',el).textContent=(n==1?'1 tirada. ':num(n)+' tiradas. ')+(ver?'La raya ámbar marca la probabilidad exacta.':`Llega a ${num(o.meta)} para ver la probabilidad exacta.`);
+ };
+ const go=k=>{ if(!k){c=Array(N).fill(0);n=0;last=o.vacio||''} for(let i=0;i<k;i++){const r=o.tirar();c[r[0]]++;n++;last=r[1]}
+  L.classList.remove('pop');void L.offsetWidth;if(k)L.classList.add('pop');draw();if(o.meta&&n>=o.meta)done()};
+ el.onclick=e=>{const b=e.target.closest('[data-k]');if(b)go(+b.dataset.k)};
+ go(0); if(o.inicio)go(o.inicio);
+}
+const sumP=[...Array(11)].map((_,i)=>(6-Math.abs(i-5))/36);
+const dosDados=()=>{const a=rnd(6)+1,b=rnd(6)+1;return[a+b-2,die(a)+die(b,AZ)]};
+const SUMA={labels:[2,3,4,5,6,7,8,9,10,11,12],probs:sumP,tirar:dosDados,vacio:die(3)+die(4,AZ)};
+const MON2={labels:['Dos águilas','Una y una','Dos soles'],probs:[.25,.5,.25],tirar:()=>{const a=rnd(2),b=rnd(2);return[2-a-b,coin(a)+coin(b)]},vacio:coin(1)+coin(0)};
+
+/* moneda con gráfica de frecuencia */
+function moneda(el,done){
+ let h=0,f=[],last=1; const MAX=10000;
+ el.innerHTML=`<div class="sim"><p class="goal">Llega a 1,000 lanzamientos y mira la línea.</p><div class="last"></div><svg id="fr" height="230" width="100%" role="img" aria-label="Proporción de águilas según el número de lanzamientos"></svg><div class="row" style="margin-top:14px">${[1,10,100,1000].map(k=>`<button data-k="${k}">${k==1?'Lanzar':'Lanzar '+num(k)}</button>`).join('')}<button data-k="0">Reiniciar</button></div><div class="stats"></div></div>`;
+ const sv=$('#fr',el);
+ const draw=()=>{const W=sv.clientWidth||320,n=f.length,x=k=>44+Math.log10(k)/4*(W-64),y=v=>200-v*184;
+  let d='',prev=0;for(let i=0;i<=400;i++){const k=Math.round(10**(i/400*4));if(k>n)break;if(k!=prev){d+=(d?'L':'M')+x(k).toFixed(1)+' '+y(f[k-1]).toFixed(1);prev=k}}
+  if(n&&prev!=n)d+='L'+x(n)+' '+y(f[n-1]);
+  sv.innerHTML=[0,.5,1].map(v=>`<line x1="44" x2="${W-20}" y1="${y(v)}" y2="${y(v)}" stroke="var(${v==.5?'--amber':'--line'})" ${v==.5?'stroke-dasharray="6 5" stroke-width="2"':''}/><text x="38" y="${y(v)+5}" text-anchor="end" font-size="13" fill="var(--soft)">${v*100}%</text>`).join('')+[1,10,100,1000,10000].map(k=>`<text x="${x(k)}" y="222" text-anchor="middle" font-size="13" fill="var(--soft)">${k==10000?'10 mil':num(k)}</text>`).join('')+`<path d="${d}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>`+(n?`<circle cx="${x(n)}" cy="${y(f[n-1])}" r="5" fill="var(--blue)"/>`:'');
+  $('.last',el).innerHTML=coin(last);
+  $('.stats',el).innerHTML=[[num(n),'lanzamientos'],[num(h),'águilas'],[n?pct(h/n):'–','proporción de águilas'],[n?num(Math.abs(h-n/2)):'–','águilas de diferencia con la mitad exacta']].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('');
+  el.querySelectorAll('[data-k]').forEach(b=>b.disabled=+b.dataset.k&&n>=MAX)};
+ el.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k;if(!k){h=0;f=[]}
+  for(let i=0;i<k&&f.length<MAX;i++){last=rnd(2);h+=last;f.push(h/(f.length+1))}
+  const L=$('.last',el);draw();L.classList.remove('pop');void L.offsetWidth;L.classList.add('pop');if(f.length>=1000)done()};
+ const ro=new ResizeObserver(draw);ro.observe(sv);
+}
+
+function apuesta(id,ops){return(el,done)=>{
+ el.innerHTML=`<div class="opts">${ops.map((o,i)=>`<button data-i="${i}" aria-pressed="false">${o}</button>`).join('')}</div><p class="fb" aria-live="polite"></p>`;
+ const pon=i=>{el.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('sel',j==i);b.setAttribute('aria-pressed',j==i)});$('.fb',el).textContent='Apuesta guardada. No importa si fallas: ahora lo compruebas.';done()};
+ el.onclick=e=>{const b=e.target.closest('[data-i]');if(b){S.bet[id]=ops[b.dataset.i];save();pon(+b.dataset.i)}};
+ const k=ops.indexOf(S.bet[id]);if(k>=0)pon(k)}}
+const tu=id=>S.bet[id]?`<p>Tú apostaste: <b>${S.bet[id]}</b>.</p>`:'';
+
+/* pregunta de opciones: [texto, correcta, explicación]; una=true da un solo intento */
+function reto(ops,una){return(el,done)=>{
+ el.innerHTML=m(`<div class="opts">${ops.map((o,i)=>`<button data-i="${i}">${o[0]}</button>`).join('')}</div><p class="fb" aria-live="polite"></p>`);
+ el.onclick=e=>{const b=e.target.closest('[data-i]');if(!b||b.disabled)return;const o=ops[b.dataset.i],fb=$('.fb',el);
+  b.classList.add(o[1]?'si':'no');b.disabled=true;fb.classList.toggle('mal',!o[1]);
+  fb.innerHTML=m(`<b>${o[1]?'Correcto.':una?'No.':'Todavía no.'}</b> ${o[2]}`);
+  ver(fb);if(o[1]||una){el.querySelectorAll('button').forEach((x,i)=>{x.disabled=true;if(ops[i][1])x.classList.add('si')});done(!!o[1])}}}}
+function leer(t){t=t.trim().replace(/\s/g,'').replace(',','.');let a;if(a=t.match(/^(\d+\.?\d*)\/(\d+\.?\d*)$/))return a[1]/a[2];if(a=t.match(/^(\d*\.?\d+)%$/))return a[1]/100;return /^\d*\.?\d+$/.test(t)?+t:NaN}
+function numero(v,ok,H,una){return(el,done)=>{let h=0;H=H||[];
+ el.innerHTML=`<form class="row"><label for="resp">Tu respuesta</label><input type="text" id="resp" autocomplete="off" inputmode="decimal" placeholder="3/4"><button class="main">Comprobar</button></form><p class="note">Puedes escribir fracción, decimal o porcentaje.</p><p class="fb" aria-live="polite"></p><div class="pistas" aria-live="polite"></div>${H.length?'<button id="pista">Dame una pista</button>':''}`;
+ const bp=$('#pista',el);if(bp)bp.onclick=()=>{const x=H[h++],d=document.createElement('div');d.innerHTML=m(`<b>Pista ${h}.</b> `+(typeof x=='function'?x():x));$('.pistas',el).append(d);if(h==H.length)bp.remove();else bp.textContent='Otra pista';ver(d)};
+ $('form',el).onsubmit=e=>{e.preventDefault();const x=leer($('#resp',el).value),fb=$('.fb',el);
+  if(isNaN(x)){fb.textContent='Escribe algo como 3/4, 0.75 o 75%.';return}
+  const b=Math.abs(x-v)<.0051;fb.classList.toggle('mal',!b);
+  fb.innerHTML=m(b?'<b>Correcto.</b> '+ok:una?'<b>No.</b> '+ok:x>1?'<b>Todavía no.</b> Una probabilidad nunca pasa de 1 (100%).':'<b>Todavía no.</b> '+(h<H.length?'Intenta otra vez o abre una pista.':'Revisa las pistas y vuelve a intentar.'));ver(fb);
+  if(b||una){$('form button',el).disabled=true;if(bp)bp.remove();done(b)}}}}
+
+function armaLista(el,done){
+ let a=1,b=1,L=[];
+ const draw=t=>{el.innerHTML=`<div class="sim"><p class="goal">Toca las monedas para voltearlas y anota todos los resultados distintos.</p><div class="row" style="justify-content:center"><button class="moneda" data-v="a" aria-label="Voltear moneda 1">${coin(a)}</button><button class="moneda" data-v="b" aria-label="Voltear moneda 2">${coin(b)}</button><button class="main" data-v="ok">Anotar</button></div><div class="lista">${L.map(x=>`<span>(${x})</span>`).join('')}</div><p class="note" aria-live="polite">${t||'La primera letra es la moneda 1; la segunda, la moneda 2.'}</p></div>`};
+ el.onclick=e=>{const x=e.target.closest('[data-v]');if(!x)return;const v=x.dataset.v;let t='';
+  if(v=='a')a=1-a;else if(v=='b')b=1-b;else{const r=(a?'A':'S')+', '+(b?'A':'S');if(L.includes(r))t='Ese ya lo anotaste. Voltea alguna moneda.';else{L.push(r);t=L.length==4?'Completa: son 4. Fíjate en que (A, S) y (S, A) son resultados distintos, porque las monedas son dos objetos distintos.':'Anotado. ¿Falta alguno?'}}
+  draw(t);$(`[data-v=${v}]`,el).focus();if(L.length==4)done()};
+ draw();
+}
+const rejilla=f=>`<div class="grid"><span></span>${[1,2,3,4,5,6].map(b=>`<span>${die(b,AZ)}</span>`).join('')}${[1,2,3,4,5,6].map(a=>`<span>${die(a)}</span>`+[1,2,3,4,5,6].map(b=>f(a,b)).join('')).join('')}</div>`;
+function pinta(el,done){
+ el.innerHTML=`<div class="sim"><p class="goal">Marca todos los cuadros donde los dados suman 7.</p>${rejilla((a,b)=>`<button data-a="${a}" data-b="${b}" aria-pressed="false" aria-label="Ámbar ${a}, turquesa ${b}">${a},${b}</button>`)}<p class="note" aria-live="polite">El primer número es el dado ámbar; el segundo, el turquesa.</p></div>`;
+ el.onclick=e=>{const x=e.target.closest('[data-a]');if(!x)return;x.setAttribute('aria-pressed',x.classList.toggle('on'));
+  const on=[...el.querySelectorAll('.on')],ok=on.filter(q=>+q.dataset.a+ +q.dataset.b==7).length,mal=on.length-ok;
+  $('.note',el).textContent=ok==6&&!mal?'Eso es. 6 de los 36 cuadros suman 7, y forman una diagonal.':`Correctos: ${ok}. De más: ${mal}.`;if(ok==6&&!mal)done()};
+}
+function cargado(el,done){
+ el.innerHTML=`<div class="sim"><p class="goal">Carga el dado hasta que la probabilidad de sacar par sea 70%.</p><div class="cols" style="height:170px"></div><div class="labs"></div><label for="peso">Probabilidad del 6</label><input type="range" id="peso" min="0" max="100" value="17"><div class="stats"></div><p class="note" aria-live="polite"></p></div>`;
+ const r=$('#peso',el),draw=()=>{const w=r.value/100,p=[1,2,3,4,5].map(()=>(1-w)/5).concat(w),par=p[1]+p[3]+p[5];
+  $('.cols',el).innerHTML=p.map((x,i)=>`<div><i style="height:${x*100}%;${i%2?'':'background:var(--line)'}"></i></div>`).join('');
+  $('.labs',el).innerHTML=p.map((x,i)=>`<span>${i+1}<b>${pct(x)}</b></span>`).join('');
+  $('.stats',el).innerHTML=`<div><b>50%</b>contando casos: 3 de 6</div><div><b>${pct(par)}</b>sumando las probabilidades de 2, 4 y 6</div>`;
+  const ok=Math.abs(par-.7)<.0001;$('.note',el).textContent=ok?'Listo: 10% + 10% + 50% = 70%. Contar casos seguiría diciendo 50%, y estaría mal.':'En turquesa, las caras pares. Las otras cinco caras se reparten por igual lo que sobra.';if(ok)done()};
+ r.oninput=draw;draw();
+}
+function traslape(el,done){
+ el.innerHTML=`<div class="sim"><p class="goal">Mueve el traslape hasta que la probabilidad de que pase al menos uno sea 70%.</p><div>A: 50%</div><div class="tira"><i style="left:0;width:50%;background:${AM}"></i></div><div>B: 40%</div><div class="tira"><i id="tb" style="background:${AZ}"></i></div><div>Al menos uno: <b id="tu"></b></div><div class="tira"><i id="tc" style="left:0;background:var(--plata)"></i><i id="td" style="background:var(--red)"></i></div><label for="tras">Las dos a la vez: <b id="tx"></b></label><input type="range" id="tras" min="0" max="40" value="0"><p class="note" aria-live="polite"></p></div>`;
+ const r=$('#tras',el),draw=()=>{const x=+r.value,u=90-x;$('#tb',el).style.cssText+=`;left:${50-x}%;width:40%`;$('#tc',el).style.width=u+'%';$('#td',el).style.cssText+=`;left:${50-x}%;width:${x}%`;$('#tu',el).textContent=u+'%';$('#tx',el).textContent=x+'%';
+  $('.note',el).textContent=`50% + 40% − ${x}% = ${u}%.`+(x==20?' Lo lograste. El tramo coral se contaba dos veces, por eso se resta una.':x==0?' Sin traslape, basta con sumar.':'');if(x==20)done()};
+ r.oninput=draw;draw();
+}
+
+/* ayudas visuales y pasos guiados */
+let sub=null;
+const ver=e=>e.scrollIntoView({block:'nearest'});
+const bolitas=(k,n)=>`<div class="bol" role="img" aria-label="${k} de ${n}">${[...Array(n)].map((_,i)=>`<i class="${i<k?'on':''}"></i>`).join('')}</div>`;
+const barra=(v,t)=>`<div class="tira med"><i style="left:0;width:${v*100}%;background:var(--blue)"></i><u></u></div><p class="row" style="justify-content:space-between"><b>${t} de águilas</b><span>La raya ámbar es 50%</span></p>`;
+const cuadro=f=>(a,b)=>`<span class="c ${f(a,b)?'on':''}">${a},${b}</span>`;
+const tres=k=>`<div class="lista" style="justify-content:center">${[...Array(8)].map((_,i)=>{const s=[4,2,1].map(b=>i&b?'S':'A').join(''),no=s=='SSS';return`<span class="${k==1&&no||k==2&&!no?'on':k?'off':''}">${s}</span>`}).join('')}</div>`;
+function arbol(n,hi){const H=['AA','AS','SA','SS'];let s='';
+ const ln=(a,b,c,d,o)=>s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="var(${o?'--blue':'--soft'})" stroke-width="${o?5:2}"/>`;
+ const nd=(x,y,t,o)=>s+=`<circle cx="${x}" cy="${y}" r="19" fill="var(${o?'--blue':'--bg'})" stroke="var(${o?'--blue':'--plata'})" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="var(${o?'--onblue':'--ink'})">${t}</text>`;
+ const on=i=>hi&&hi.includes(i);
+ [0,1].forEach(a=>ln(20,120,120,60+a*120,on(a*2)||on(a*2+1)));
+ if(n>1)H.forEach((_,i)=>ln(120,60+(i>>1)*120,220,30+i*60,on(i)));
+ s+='<circle cx="20" cy="120" r="8" fill="var(--plata)"/>';
+ [0,1].forEach(a=>nd(120,60+a*120,'AS'[a],on(a*2)||on(a*2+1)));
+ if(n>1)H.forEach((h,i)=>{nd(220,30+i*60,h[1],on(i));s+=`<text x="252" y="${36+i*60}" font-size="19" font-weight="${on(i)?700:400}" fill="var(--ink)">${h}</text>`});
+ return`<svg viewBox="0 0 300 240" style="max-width:380px;width:100%;margin:auto" role="img" aria-label="Árbol de resultados">${s}</svg>`}
+/* personas: [gorra, lentes, piel, pelo, ropa] */
+const PE=[[1,0,'#f0c39b','#3a2415','#FF7A6B'],[0,1,'#c98d5e','#1d1410','#35C5C5'],[0,0,'#f5d2b0','#8a4b1f','#8CC8F2'],[1,1,'#a86f45','#1d1410','#9b7ae0'],[0,1,'#f0c39b','#b9782c','#FF7A6B'],[1,0,'#c98d5e','#1d1410','#8CC8F2'],[0,0,'#8a5a38','#1d1410','#35C5C5'],[0,1,'#f5d2b0','#3a2415','#9b7ae0'],[1,1,'#f0c39b','#8a4b1f','#35C5C5'],[0,0,'#c98d5e','#3a2415','#FF7A6B'],[1,0,'#f5d2b0','#b9782c','#9b7ae0'],[0,1,'#a86f45','#1d1410','#8CC8F2']];
+const cara=p=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 100Q16 76 50 76T86 100Z" fill="${p[4]}"/><rect x="42" y="64" width="16" height="18" rx="7" fill="${p[2]}"/><path d="M23 48Q20 12 50 12T77 48Z" fill="${p[3]}"/><ellipse cx="50" cy="47" rx="24" ry="27" fill="${p[2]}"/>${p[0]?'<path d="M24 36Q24 8 50 8T76 36Z" fill="#FFBE50"/><path d="M22 33H92Q92 41 80 41H22Z" fill="#c98f00"/>':`<path d="M25 42Q28 18 50 19T75 42Q62 34 50 33T25 42Z" fill="${p[3]}"/>`}<circle cx="41" cy="50" r="3" fill="#211a12"/><circle cx="59" cy="50" r="3" fill="#211a12"/>${p[1]?'<g fill="#fff" fill-opacity=".35" stroke="#211a12" stroke-width="3.5"><circle cx="39" cy="50" r="9"/><circle cx="61" cy="50" r="9"/><path d="M48 50h4"/></g>':''}<path d="M42 63Q50 69 58 63" fill="none" stroke="#211a12" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+const gente=f=>`<div class="gente">${PE.map(p=>`<span class="${f(p)?'on':'off'}">${cara(p)}</span>`).join('')}</div>`;
+
+function pasos(P){return el=>{let i=0;
+ const draw=()=>{el.innerHTML=`<div class="sim"><div class="vis">${P[i][1]()}</div><ol class="pasos">${P.slice(0,i+1).map((p,j)=>`<li class="${j==i?'ya':''}"><span>${m(p[0])}</span></li>`).join('')}</ol></div>`;
+  $('#aviso').textContent=i<P.length-1?`Parte ${i+1} de ${P.length}`:''};
+ sub=()=>{if(i>=P.length-1)return false;i++;draw();ver($('.ya',el));return true};draw()}}
+function bolsa(el,done){
+ const dice=k=>k==0?'Imposible: no hay ninguna ámbar.':k==10?'Seguro: todas son ámbar.':k==5?'Tan fácil como difícil.':k<3?'Muy difícil, pero puede pasar.':k<5?'Más difícil que fácil.':k>7?'Muy fácil, pero puede fallar.':'Más fácil que difícil.';
+ el.innerHTML=`<div class="sim"><p class="goal">Cambia las pelotas hasta que sacar una ámbar tenga probabilidad de 70%.</p><div class="bolsa"></div><label for="roj">Pelotas ámbar en la bolsa</label><input type="range" id="roj" min="0" max="10" value="3"><div class="stats"></div><p class="fb" aria-live="polite"></p></div>`;
+ const r=$('#roj',el),draw=()=>{const k=+r.value;$('.bolsa',el).innerHTML=[...Array(10)].map((_,i)=>`<i class="${i<k?'on':''}"></i>`).join('');
+  $('.stats',el).innerHTML=[[k+' de 10','contando'],[String(k/10),'de 0 a 1'],[k*10+'%','en porcentaje']].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('');
+  $('.fb',el).innerHTML=dice(k)+(k==7?' <b>Eso es:</b> 7 de 10, 0.7 y 70% son el mismo número escrito de tres formas.':'');if(k==7)done()};
+ r.oninput=draw;draw();
+}
+function personas(el,done){
+ const O=[['Toca a quienes tienen gorra <b>y</b> lentes.',p=>p[0]&&p[1],'Son 2. "Y" pide las dos cosas a la vez.'],['Toca a quienes tienen gorra <b>o</b> lentes.',p=>p[0]||p[1],'Son 9. En matemáticas, "o" también incluye a quien tiene las dos cosas.'],['Toca a quienes <b>no</b> tienen gorra.',p=>!p[0],'Son 7: todos los demás. Los lentes aquí no importan.']];let r=0;
+ const draw=()=>{const f=O[r][1],N=PE.filter(f).length;
+  el.innerHTML=`<div class="sim"><p class="goal">Ronda ${r+1} de 3. ${O[r][0]}</p><div class="gente">${PE.map((p,i)=>`<button data-p="${i}" aria-pressed="false" aria-label="Persona ${i+1}, ${p[0]?'con':'sin'} gorra, ${p[1]?'con':'sin'} lentes">${cara(p)}</button>`).join('')}</div><p class="fb" aria-live="polite">Toca otra vez para quitar la marca.</p></div>`;
+  el.onclick=e=>{if(e.target.closest('[data-n]')){r++;draw();ver($('.goal',el));return}const b=e.target.closest('[data-p]');if(!b)return;b.setAttribute('aria-pressed',b.classList.toggle('on'));
+   const on=[...el.querySelectorAll('.on')],ok=on.filter(x=>f(PE[x.dataset.p])).length,mal=on.length-ok,fb=$('.fb',el);
+   if(ok==N&&!mal){el.querySelectorAll('[data-p]').forEach(x=>x.disabled=true);fb.innerHTML=`<b>Eso es.</b> ${O[r][2]}`+(r<2?'<br><button class="main" data-n style="margin-top:12px">Siguiente ronda</button>':'');ver(fb);if(r==2)done()}
+   else fb.textContent=mal?`Hay ${mal} que no ${mal==1?'cumple':'cumplen'}. Quítale la marca a quien sobra.`:`Vas bien: ${ok}. Todavía falta alguien.`}};
+ draw();
+}
+/* contenido: t título, k fase, b texto, w actividad, a aviso de qué hacer, q pregunta del botón, f su respuesta usando solo lo ya visto; r = con qué te quedas */
+const L=[
+{n:'El azar tiene un patrón',d:'¿Cómo se puede saber algo de una moneda si nadie adivina el siguiente lanzamiento?',r:['Una probabilidad va de 0 (imposible) a 1 (seguro). 3 de 10, 0.3 y 30% dicen lo mismo.','Con pocos intentos puede salir casi cualquier cosa. Con muchos, la proporción se acerca a la probabilidad.','El azar no tiene memoria: una racha no hace que "ya toque" lo contrario.'],s:[
+ {k:1,t:'¿Qué es una probabilidad?',b:'Es un número que dice qué tan fácil es que algo pase. Míralo con una bolsa: metes la mano sin ver y sacas una pelota.',w:bolsa,a:'Llega a 70% para seguir'},
+ {k:0,t:'Haz tu apuesta',b:'Lanzas una moneda 10 veces. Lo esperado serían 5 águilas, pero ¿qué tan seguido salen <b>exactamente</b> 5?',w:apuesta('m',['Casi siempre','Más o menos la mitad de las veces','Más o menos 1 de cada 4 veces'])},
+ {k:1,t:'Lanza y mira la línea',b:'La línea turquesa dice qué porcentaje de águilas llevas. Lanza unas cuantas veces de una en una y luego acelera.',w:moneda,a:'Llega a 1,000 lanzamientos para seguir'},
+ {k:2,t:'Pocos brincan, muchos se calman',b:()=>tu('m')+'<p>Exactamente 5 de 10 sale más o menos <b>1 de cada 4 veces</b>:</p>'+bolitas(1,4)+'<p>Con 10 lanzamientos es normal sacar 4, 6 o 7. Con miles, el porcentaje se queda muy cerca del 50%.</p><p>Eso quiere decir "la probabilidad de águila es 1/2": a la larga, la proporción de águilas se acerca a la mitad.</p>',q:'¿Por qué se calma la línea?',f:R`<h3>Cada lanzamiento nuevo pesa menos</h3><p>Llevas 7 águilas en 10: es 70%. Si sale otra, son 8 de 11, cerca de 73%. El porcentaje brincó casi 3 puntos.</p><p>Ahora llevas 520 en 1,000: es 52%. Si sale otra, son 521 de 1,001, cerca de 52.05%. Casi ni se movió.</p><h3>¿Y por qué se acerca a la mitad?</h3><p>Porque águila y sol son igual de fáciles. En muchos lanzamientos es rarísimo que el porcentaje quede lejos de la mitad.</p><p>Esto se llama <b>ley de los grandes números</b>. Por ahora te basta con la idea; la demostración va en el capítulo 8.</p><h3>De dónde sale "1 de cada 4"</h3><p>10 lanzamientos pueden salir de 1,024 formas. En 252 de ellas hay justo 5 águilas, y 252 de 1,024 es casi 1 de cada 4. En el capítulo 2 verás cómo contarlas sin escribirlas todas.</p>`},
+ {k:2,t:'La moneda no compensa',b:'Mucha gente cree que, si van de más las águilas, luego saldrán soles para emparejar. Mira este ejemplo.',w:pasos([
+  ['En <b>10</b> lanzamientos salieron 7 águilas. Son 2 de más y el porcentaje es 70%.',()=>barra(.7,'70%')],
+  ['Ya con <b>100</b> lanzamientos van 55. Ahora son 5 de más, pero el porcentaje bajó a 55%.',()=>barra(.55,'55%')],
+  ['Ya con <b>10,000</b> van 5,040. Son 40 de más y, aun así, el porcentaje es 50.4%.',()=>barra(.504,'50.4%')],
+  ['Las águilas de más <b>no desaparecieron</b>. Quedaron diluidas entre tantos lanzamientos.',()=>barra(.504,'50.4%')]])},
+ {k:3,t:'La racha',b:'Una moneda equilibrada acaba de dar 8 águilas seguidas. ¿Qué tan probable es que la siguiente sea águila?',w:reto([['Menos de 1/2: ya toca sol',0,'La moneda no sabe qué salió antes. ¿Qué cambió en ella después de las 8 águilas?'],['Exactamente 1/2',1,'La moneda es la misma de siempre. Creer que "ya toca" se llama falacia del jugador.'],['Más de 1/2: está en racha',0,'Sabemos que la moneda es equilibrada, así que la racha fue casualidad.']])},
+ {k:3,t:'¿Muchos o pocos?',b:'Ganas un premio si sale águila en el 70% o más de los lanzamientos. ¿Cuántos lanzamientos te conviene pedir?',w:reto([['10',1,'Con pocos, el porcentaje brinca mucho. Llegar a 70% pasa cerca del 17% de las veces con 10, y casi nunca con 1,000.'],['1,000',0,'Con 1,000 el porcentaje se queda cerca de 50%. Tú necesitas que se aleje.'],['Da igual',0,'Recuerda la línea turquesa: ¿dónde brincaba más, al principio o al final?']])}]},
+{n:'Haz la lista de lo posible',d:'¿Por qué con dos monedas sale más "una y una" que "dos águilas"?',r:['Antes de calcular, escribe todo lo que puede pasar. Esa lista es el espacio muestral.','(águila, sol) y (sol, águila) son resultados distintos, aunque se vean parecidos.','Un árbol te ayuda a no olvidar ninguno: en cada nivel se multiplica.'],s:[
+ {k:0,t:'Haz tu apuesta',b:'Lanzas dos monedas equilibradas. ¿Qué es más probable?',w:apuesta('d',['Que salgan dos águilas','Que salga una de cada una','Las dos cosas son igual de probables'])},
+ {k:1,t:'Compruébalo',b:()=>tu('d')+'<p>Tira muchas veces y compara las barras.</p>',w:(e,d)=>barras(e,{...MON2,meta:1000,goal:'Llega a 1,000 tiradas.'},d),a:'Llega a 1,000 tiradas para seguir'},
+ {k:1,t:'¿Por qué gana "una y una"?',b:'Haz la lista tú. Piensa que la moneda 1 es tuya y la 2 es de alguien más.',w:armaLista,a:'Encuentra todos los resultados para seguir'},
+ {k:2,t:'Un árbol para no olvidar ninguno',b:'Cada moneda abre dos caminos.',w:pasos([
+  ['La <b>moneda 1</b> puede caer en águila (A) o en sol (S). Van 2 caminos.',()=>arbol(1)],
+  ['Desde cada uno, la <b>moneda 2</b> abre otros 2. En total, 2 × 2 = 4.',()=>arbol(2)],
+  ['"Dos águilas" es <b>1</b> de los 4 finales.',()=>arbol(2,[0])],
+  ['"Una y una" son <b>2</b> de los 4. Por eso sale el doble.',()=>arbol(2,[1,2])]])},
+ {k:2,t:'Esa lista tiene nombre',b:R`<p>La lista de todo lo que puede pasar se llama <b>espacio muestral</b>. Se escribe con la letra griega omega, Ω:</p><div class="big">$$\Omega=\{AA,\ AS,\ SA,\ SS\}$$</div><p>Se lee: "los resultados posibles son águila-águila, águila-sol, sol-águila y sol-sol".</p>`,q:'¿Hay una sola lista correcta?',f:R`<p>No. Con dos monedas también puedes anotar solo cuántas águilas salieron: 0, 1 o 2.</p><p>Esa lista está completa, pero sus resultados <b>no son parejos</b>:</p><p>0 águilas sale de 1 forma: SS.<br>1 águila sale de 2 formas: AS y SA.<br>2 águilas sale de 1 forma: AA.</p><p>Por eso conviene la lista larga: ahí los cuatro resultados son igual de probables y se puede contar.</p>`},
+ {k:3,t:'Moneda y dado',b:'Lanzas una moneda y un dado a la vez. ¿Cuántos resultados distintos hay?',w:reto([['8',0,'Sumaste 2 + 6. Piensa en el árbol: si la moneda cae en águila, ¿cuántos caminos abre el dado? ¿Y si cae en sol?'],['12',1,'Cada una de las 2 caras de la moneda abre 6 caminos: 2 × 6 = 12.'],['36',0,'Esos son los de dos dados. Aquí la moneda solo tiene 2 caras.']])}]},
+{n:'Un evento es un pedazo de la lista',d:'¿A qué suma te conviene apostarle cuando tiras dos dados?',r:['Un evento es un grupo de resultados. Ocurre si el que salió está en el grupo.','Si los resultados son parejos, mientras más tenga el evento, más fácil es que ocurra.','"O" incluye a quien cumple las dos cosas. "Y" pide las dos. "No" es todo lo demás.'],s:[
+ {k:0,t:'Haz tu apuesta',b:'Vas a tirar dos dados y sumar los puntos. ¿A qué suma le apuestas?',w:apuesta('s',['Al 7','Al 12','Da igual, todas las sumas salen lo mismo'])},
+ {k:1,t:'El mapa de los dos dados',b:()=>tu('s')+'<p>Cada cuadro es una forma en que pueden caer. Son 36 y todas son igual de probables.</p>',w:pinta,a:'Encuentra todos los cuadros para seguir'},
+ {k:2,t:'Eso que pintaste es un evento',b:R`<p>Un <b>evento</b> es un grupo de resultados que te interesa.</p><p>"Sumar 7" tiene 6 cuadros. "Sumar 12" tiene solo uno: (6,6). Hay seis maneras de lograr un 7 y una de lograr un 12, así que conviene el 7.</p>`,q:'¿Cómo se escribe un evento?',f:R`<p>Se le pone una letra y se escriben sus resultados entre llaves. Con un solo dado, "sale par" es:</p>$$A=\{2,4,6\}$$<p>Si cae 4, A ocurrió, porque el 4 está en el grupo. Si cae 3, no ocurrió.</p><p>Con dos dados, "sumar 7" se escribe igual, con sus 6 cuadros:</p>$$\begin{gathered}\{(1,6),\ (2,5),\ (3,4),\\(4,3),\ (5,2),\ (6,1)\}\end{gathered}$$`},
+ {k:1,t:'"Y", "o" y "no"',b:'Estas 12 personas están en una sala. Tócalas según lo que pida cada ronda.',w:personas,a:'Completa las tres rondas para seguir'},
+ {k:2,t:'Lo mismo, con símbolos',b:'Ya sabes la idea. Los símbolos solo la escriben más corto. A es "tiene gorra" y B es "tiene lentes".',w:pasos([
+  ['$A\\cap B$ se lee "A <b>y</b> B": gorra y lentes. Se llama intersección.',()=>gente(p=>p[0]&&p[1])],
+  ['$A\\cup B$ se lee "A <b>o</b> B": gorra, lentes o las dos cosas. Se llama unión; el símbolo parece una U.',()=>gente(p=>p[0]||p[1])],
+  ['$A^c$ se lee "<b>no</b> A": quienes no tienen gorra. Se llama complemento.',()=>gente(p=>!p[0])]]),q:'¿Y si dices "no" a dos cosas juntas?',f:R`<p>Sigue con las 12 personas.</p><h3>No (gorra o lentes)</h3><p>Son quienes no tienen gorra <b>y</b> tampoco lentes: 3 personas. El "o" se volvió "y".</p>$$(A\cup B)^c=A^c\cap B^c$$<h3>No (gorra y lentes)</h3><p>Son quienes no tienen las dos cosas: les falta la gorra <b>o</b> les faltan los lentes, o ambas. Son 10. El "y" se volvió "o".</p>$$(A\cap B)^c=A^c\cup B^c$$<p>Estas dos reglas se llaman leyes de De Morgan.</p>`},
+ {k:3,t:'Ni una ni otra',b:'A es "llueve" y B es "hay tráfico". ¿Cómo se escribe "no llueve y no hay tráfico"?',w:reto([['$A^c\\cup B^c$',0,'El símbolo ∪ es "o". Esto dice "no llueve <b>o</b> no hay tráfico".'],['$A^c\\cap B^c$',1,'"No A" <b>y</b> "no B". Léelo por partes: $A^c$ es no llueve, $\\cap$ es y, $B^c$ es no hay tráfico.'],['$A\\cap B$',0,'Esto dice "llueve y hay tráfico". Faltan los "no".']])}]},
+{n:'Contar para calcular',d:'¿Cómo pasas de "es fácil que salga" a un número exacto?',r:['Si todos los casos son igual de probables: los que te sirven entre el total.','Si no lo son, contar engaña. Hay que sumar la probabilidad de cada caso.','Antes de dividir, pregúntate siempre: ¿son parejos?'],s:[
+ {k:0,t:'Haz tu apuesta',b:'La suma de dos dados puede ser 2, 3, 4… hasta 12: son 11 sumas. ¿Cuál es la probabilidad de sumar 7?',w:apuesta('l',['1/11','1/6','1/2'])},
+ {k:1,t:'Tira los dados',b:()=>tu('l')+'<p>Si la respuesta fuera 1/11 para cada suma, las barras quedarían parejas. Tira y mira qué forma toman.</p>',w:(e,d)=>barras(e,{...SUMA,meta:1000,goal:'Llega a 1,000 tiradas.'},d),a:'Llega a 1,000 tiradas para seguir'},
+ {k:2,t:'Calcúlalo con el mapa',b:'Vuelve al mapa de los 36 cuadros.',w:pasos([
+  ['¿Cuántos casos hay <b>en total</b>? 36, todos igual de probables.',()=>rejilla(cuadro(()=>0))],
+  ['¿Cuántos <b>me sirven</b>? 6 suman 7.',()=>rejilla(cuadro((a,b)=>a+b==7))],
+  ['Divide los que sirven entre el total: $\\frac{6}{36}=\\frac16$. Es 1 de cada 6, cerca de 16.7%.',()=>rejilla(cuadro((a,b)=>a+b==7))]])},
+ {k:2,t:'La regla de Laplace',b:R`<p>Lo que acabas de hacer es una regla general:</p><div class="big">$$P(A)=\frac{\text{casos que sirven}}{\text{casos en total}}$$</div><p>$P(A)$ se lee "la probabilidad de A".</p><p><b>Solo funciona si todos los casos son igual de probables.</b> Por eso 1/11 está mal: hay 11 sumas, pero el 7 sale mucho más que el 2.</p>`,q:'¿De dónde sale esa división?',f:R`<p>Un dado parejo tiene 6 caras que se reparten el 100% en partes iguales. A cada una le toca $\frac16$.</p><p>"Sale par" junta tres caras: 2, 4 y 6. Entonces junta tres partes:</p>$$\frac16+\frac16+\frac16=\frac36$$<p>Arriba quedó cuántas caras te sirven y abajo cuántas hay. Con los dos dados pasa lo mismo: cada cuadro vale $\frac1{36}$ y "sumar 7" junta 6 cuadros.</p>`},
+ {k:3,t:'Ahora tú: sumar 10',b:'Tiras dos dados equilibrados. ¿Cuál es la probabilidad de que sumen 10?',w:numero(3/36,'Sirven 3 cuadros de 36: (4,6), (5,5) y (6,4). Es 3/36 = 1/12, cerca de 8.3%.',['El total ya lo conoces: 36 cuadros. Busca cuáles suman 10.',()=>'Son estos:'+rejilla(cuadro((a,b)=>a+b==10)),'Son 3 de 36. Escribe 3/36.'])},
+ {k:1,t:'¿Y si el dado está cargado?',b:'Este dado tiene trampa: unas caras salen más que otras. Contar ya no sirve.',w:cargado,a:'Logra 70% para seguir'},
+ {k:2,t:'Suma en lugar de contar',b:R`<p>Cuando los casos no son parejos, suma la probabilidad de cada uno:</p><div class="big">$$P(\text{par})=P(2)+P(4)+P(6)$$</div><p>Con el 6 cargado a 50%, queda 10% + 10% + 50% = 70%. Con un dado parejo, esta suma da lo mismo que contar.</p>`,q:'¿Por qué se pueden sumar?',f:R`<p>Porque en cada tiro sale <b>una sola cara</b>. Si cayó 2, no cayó 4, así que nada se cuenta dos veces.</p><h3>Una forma de revisar</h3><p>Las probabilidades de todas las caras deben dar 100%. En el dado cargado, cinco caras valen 10% y el 6 vale 50%:</p><p>5 caras de 10% son 50%. Más el 50% del 6, da 100%.</p><p>Si al sumarlas no te da 100%, hay un error o falta un caso.</p>`},
+ {k:3,t:'Al menos un 6',b:'Tiras dos dados equilibrados. ¿Cuál es la probabilidad de que salga <b>al menos un</b> 6? Vale un 6 en el ámbar, en el turquesa o en los dos.',w:numero(11/36,'Son 11 de 36, cerca de 30.6%. El (6,6) se cuenta una sola vez.',['En el mapa, los que tienen 6 en el ámbar son una fila. Los que tienen 6 en el turquesa son una columna.',()=>'Cuenta los pintados, sin repetir la esquina:'+rejilla(cuadro((a,b)=>a==6||b==6)),'6 de la fila + 6 de la columna − 1 repetido = 11. Escribe 11/36.'])}]},
+{n:'Las tres reglas del juego',d:'Si hay 50% de lluvia el sábado y 50% el domingo, ¿lloverá seguro?',r:['Para "A o B", suma las dos y quita lo que contaste doble.','Para "al menos uno", calcula "ninguno" y réstalo de 1.','Agregar detalles a una historia nunca la hace más probable.'],s:[
+ {k:0,t:'Haz tu apuesta',b:'Hay 50% de probabilidad de lluvia el sábado y 50% el domingo. ¿Cuál es la probabilidad de que llueva al menos uno de los dos días?',w:apuesta('r',['100%','Siempre 75%','Falta información'])},
+ {k:2,t:'Contar doble',b:'Antes de la lluvia, vuelve con las 12 personas. ¿Cuántas tienen gorra <b>o</b> lentes?',w:pasos([
+  ['Con gorra hay <b>5</b>.',()=>gente(p=>p[0])],
+  ['Con lentes hay <b>6</b>. ¿Entonces son 5 + 6 = 11?',()=>gente(p=>p[1])],
+  ['No: estas <b>2</b> tienen las dos cosas y las contaste dos veces.',()=>gente(p=>p[0]&&p[1])],
+  ['Se quitan una vez: 5 + 6 − 2 = <b>9</b> de 12.',()=>gente(p=>p[0]||p[1])]])},
+ {k:1,t:'Ahora con porcentajes',b:'A pasa el 50% de las veces y B el 40%. Cambia qué tanto coinciden y mira qué le pasa a "al menos uno".',w:traslape,a:'Logra 70% para seguir'},
+ {k:2,t:'La regla de la suma',b:()=>R`<div class="big">$$P(A\cup B)=P(A)+P(B)-P(A\cap B)$$</div><p>Es lo mismo que hiciste con las gorras: suma las dos y quita lo repetido.</p>`+tu('r')+R`<p>En la lluvia <b>falta información</b>, porque no sabemos qué tanto coinciden los dos días:</p><p>Si siempre llueve los dos o ninguno, es 50%.<br>Si nunca coinciden, es 100%.<br>Si un día no influye en el otro, es 75%. Eso se ve en el capítulo 3.</p>`,q:'¿Por qué se resta una sola vez?',f:R`<p>Separa a las personas en grupos que no se repiten:</p><p>Solo gorra: 3.<br>Gorra y lentes: 2.<br>Solo lentes: 4.</p><p>Con gorra son 3 + 2 y con lentes son 4 + 2. Al sumarlos, el grupo de 2 aparece dos veces. Quitas uno y queda contado una vez, como debe ser.</p><p>Con probabilidades es la misma cuenta, entre 12:</p>$$\frac5{12}+\frac6{12}-\frac2{12}=\frac9{12}$$<h3>Si nunca pasan juntas</h3><p>Entonces no hay nada repetido y solo se suma. A esas cosas se les llama <b>mutuamente excluyentes</b>.</p>`},
+ {k:2,t:'Las tres reglas',b:R`<p>Toda la probabilidad se construye con tres acuerdos. Ya los usaste sin saberlo:</p><div class="big"><p><b>1.</b> Ninguna probabilidad es negativa.</p><p><b>2.</b> Que pase algo de la lista completa vale 1, o sea 100%.</p><p><b>3.</b> Si dos cosas no pueden pasar juntas, la probabilidad de que pase una u otra es la suma.</p></div>`,q:'¿Qué se puede sacar de estas reglas?',f:R`<p>Por ejemplo, que si hay 30% de probabilidad de lluvia, hay 70% de que no llueva. Paso a paso:</p><p>"Llueve" y "no llueve" no pueden pasar juntas. Por la regla 3, sus probabilidades se suman.</p><p>Una de las dos pasa seguro. Por la regla 2, esa suma vale 1:</p>$$P(A)+P(A^c)=1$$<p>Entonces, si una vale 0.30, la otra vale 0.70. En el siguiente paso vas a usar esto.</p><p>Las tres reglas se llaman axiomas de Kolmogórov, por el matemático que las publicó en 1933.</p>`},
+ {k:2,t:'El truco de "al menos uno"',b:'Lanzas 3 monedas equilibradas. ¿Qué tan probable es sacar al menos un águila? Al revés es más rápido.',w:pasos([
+  ['Hay 2 × 2 × 2 = <b>8</b> resultados, todos igual de probables.',()=>tres(0)],
+  ['Lo contrario de "al menos un águila" es "ninguna". Solo pasa en <b>1</b>: SSS.',()=>tres(1)],
+  ['Todo lo demás sirve: $1-\\frac18=\\frac78$, o sea 87.5%.',()=>tres(2)],
+  ['En símbolos: $P(A)=1-P(A^c)$. Se llama regla del <b>complemento</b>.',()=>tres(2)]])},
+ {k:3,t:'Ahora tú: dos monedas',b:'Lanzas 2 monedas equilibradas. Usa el truco: ¿cuál es la probabilidad de al menos un águila?',w:numero(3/4,'Solo SS no tiene águila: 1 − 1/4 = 3/4, o sea 75%.',['Son 4 resultados: AA, AS, SA, SS. ¿En cuántos no hay ningún águila?','Ninguna águila es 1 de 4. Resta 1 − 1/4.'])},
+ {k:3,t:'Más difícil: cuatro tiros',b:'Tiras un dado equilibrado 4 veces. ¿Cuál es la probabilidad de sacar al menos un 6?',w:numero(671/1296,R`Sin ningún 6 hay $5^4=625$ resultados, así que $1-\frac{625}{1296}=\frac{671}{1296}\approx 51.8\%$. Un poco más de la mitad.`,['Cada tiro tiene 6 opciones. En total son 6 × 6 × 6 × 6 = 1,296 resultados, todos igual de probables.','Usa el truco: cuenta los que no tienen ningún 6. Cada tiro tiene entonces 5 opciones: 5 × 5 × 5 × 5 = 625.','Ninguno es 625/1296. Lo demás es 1 − 625/1296 = 671/1296.'])},
+ {k:3,t:'Con más detalles',b:'¿Qué es más probable mañana?',w:reto([['Que llueva y haya tráfico',0,'Suena más real, pero piensa: cada día con lluvia y tráfico ya cuenta como día con lluvia.'],['Que llueva',1,'Los días con lluvia y tráfico son una parte de los días con lluvia. Una parte no puede ser mayor que el todo.'],['Depende de la ciudad',0,'Los números cambian con la ciudad, pero el orden no. ¿Cuál de los dos está dentro del otro?']])}]}
+];
+const EX=[
+ {l:4,b:'De una baraja de 52 cartas sacas una al azar. ¿Cuál es la probabilidad de que sea corazón o rey?',w:numero(16/52,R`$\frac{13}{52}+\frac{4}{52}-\frac{1}{52}=\frac{16}{52}\approx30.8\%$. El rey de corazones se contaba dos veces.`,[],1)},
+ {l:0,b:'Alguien encesta 3 de sus primeros 5 tiros. ¿Qué puedes afirmar?',w:reto([['Su probabilidad de encestar es exactamente 60%',0,'60% es la proporción observada. Con 5 tiros puede estar lejos de la probabilidad real.'],['60% es una estimación con muy pocos datos',1,'La proporción se acerca a la probabilidad cuando hay muchos tiros en las mismas condiciones.'],['Fallará los siguientes para compensar',0,'El azar no compensa.']],1)},
+ {l:1,b:'Lanzas tres monedas equilibradas. ¿Cuál es la probabilidad de obtener exactamente dos águilas?',w:numero(3/8,'Hay 8 resultados y sirven 3: AAS, ASA y SAA. Es 3/8 = 37.5%.',[],1)},
+ {l:4,b:'P(A) = 0.6 y P(B) = 0.7. ¿Puede ser que A y B nunca pasen juntos?',w:reto([['Sí',0,'Si lo fueran, $P(A\\cup B)$ sería $1.3$, mayor que 1.'],['No',1,'Tendrían que sumar como máximo 1, y suman 1.3. Deben traslaparse en al menos 0.3.'],['Falta información',0,'Con estos dos números basta: sumados pasan de 1.']],1)},
+ {l:3,b:'Tiras dos dados equilibrados. ¿Cuál es la probabilidad de que salga el mismo número en los dos?',w:numero(1/6,'Son los 6 cuadros de la diagonal (1,1), (2,2), …, (6,6): 6/36 = 1/6.',[],1)},
+ {l:2,b:'Al tirar un dado, A es "sale par" y B es "sale más de 4". ¿Qué resultados forman "A y B"?',w:reto([['{2, 4, 5, 6}',0,'Esa es la unión: par o mayor que 4.'],['{6}',1,'Es el único número que es par y además mayor que 4.'],['{4, 6}',0,'El 4 no es mayor que 4.']],1)}
+];
+
+/* pantallas */
+const estado=()=>{let k=L.findIndex((_,i)=>!S.done[i]);const aqui=k<0?5:k;
+ $('#lista').innerHTML=L.map((l,i)=>[`leccion-${i+1}`,i+1,l.n,l.d,S.done[i]]).concat([['examen',6,'Examen del capítulo','Seis preguntas. Al final te dice qué lección repasar.'+(S.best!=null?` Tu mejor resultado: ${S.best} de 6.`:''),S.best==6]]).map((x,i)=>`<li class="${x[4]?'ok':''} ${i==aqui?'aqui':''}"><a href="#${x[0]}"><i aria-hidden="true">${x[4]?'<svg viewBox="0 0 24 24" width="26"><path d="M4 13l5 5L20 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>':i==5?'?':x[1]}</i><div>${i==aqui&&!x[4]?`<span class="st">${S.step[i]?'Ibas aquí':'Sigue aquí'}</span>`:x[4]?'<span class="st">Terminada</span>':''}<h3>${x[2]}</h3><p>${x[3]}</p></div></a></li>`).join('');
+ $('#empezar').href=k<0?'#examen':'#leccion-'+(k+1);$('#empezar').textContent=k<0?'Hacer el examen':(S.step[k]||k>0?'Seguir con la lección ':'Empezar la lección ')+(k+1)};
+let atras=()=>{},sigue=()=>{};
+$('#atras').onclick=()=>atras();$('#sigue').onclick=()=>{if(!(sub&&sub()))sigue()};$('#salta').onclick=()=>sigue();
+$('#borrar').onclick=()=>{S={done:{},step:{},bet:{},best:null};try{localStorage.removeItem(KEY)}catch(e){}estado();$('#borrar').textContent='Avance borrado'};
+/* teclado: Enter o flecha derecha avanza, flecha izquierda regresa */
+document.addEventListener('keydown',e=>{if($('#vista').hidden||e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target.tagName;if(t=='INPUT'||t=='TEXTAREA')return;
+ if((e.key=='ArrowRight'||e.key=='Enter'&&t!='BUTTON'&&t!='A'&&t!='SUMMARY')&&!$('#sigue').disabled&&!$('#nav').hidden){e.preventDefault();$('#sigue').click()}
+ else if(e.key=='ArrowLeft'&&!$('#atras').disabled&&!$('#nav').hidden){e.preventDefault();$('#atras').click()}});
+const FASE=['Apuesta','Prueba','Entiende','Practica'];
+function marco(nombre,i,n,html,ir){sub=null;$('#aviso').textContent='';$('#nombre').textContent=nombre;$('#cuenta').textContent=n?`${i+1} de ${n}`:'';
+ $('#bar').innerHTML=[...Array(n)].map((_,j)=>`<button data-s="${j}" class="${j<=i?'on':''}" aria-label="Paso ${j+1}" ${j==i?'aria-current="step"':''} ${ir&&j<=ir.max?'':'disabled'}></button>`).join('');
+ $('#bar').onclick=e=>{const b=e.target.closest('[data-s]');if(b&&ir)ir.a(+b.dataset.s)};
+ $('#paso').innerHTML=html;$('#nav').hidden=!n;window.scrollTo(0,0);const h=$('#paso h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+const boton=(listo,txt,que)=>{$('#sigue').textContent=txt||'Continuar';$('#sigue').disabled=!listo;$('#salta').hidden=listo;$('#aviso').textContent=listo?'':que||'Responde para seguir'};
+function leccion(k,i){
+ const l=L[k],p=l.s[i],fin=i==l.s.length-1;S.step[k]=i;S.max=S.max||{};S.max[k]=Math.max(S.max[k]||0,i);save();
+ const b=typeof p.b=='function'?p.b():p.b;
+ marco(`${k+1}. ${l.n}`,i,l.s.length,`<p class="fase f${p.k}">${FASE[p.k]}</p><h2>${p.t}</h2>${m(b.startsWith('<')?b:`<p>${b}</p>`)}<div class="w"></div>${p.f?`<details><summary>${p.q}</summary><div>${m(p.f)}</div></details>`:''}`,{max:S.done[k]?99:S.max[k],a:j=>leccion(k,j)});
+ const txt=fin?'Terminar':'Continuar';boton(!p.w||p.w.length<2,txt,p.a||(p.k==0?'Toca una opción para seguir':''));
+ if(p.w)p.w($('#paso .w'),()=>{boton(true,txt);$('#aviso').textContent='Listo, ya puedes continuar'});
+ $('#atras').disabled=!i;atras=()=>leccion(k,i-1);
+ sigue=()=>{if(!fin)return leccion(k,i+1);S.done[k]=1;S.step[k]=0;save();
+  marco(l.n,0,0,`<h2>Terminaste la lección ${k+1}</h2><p>Quédate con esto:</p><ul class="llevas">${l.r.map(x=>`<li>${x}</li>`).join('')}</ul><p>${k<4?`<b>Sigue:</b> ${L[k+1].d}`:'Era la última del capítulo. Comprueba cuánto se te quedó.'}</p><div class="row"><a class="btn main" href="${k<4?'#leccion-'+(k+2):'#examen'}">${k<4?'Ir a la lección '+(k+2):'Hacer el examen'}</a><a class="btn" href="#inicio">Ver el camino</a></div>`)};
+}
+function examen(i=0,ok=0,mal=[]){
+ if(i==EX.length){S.best=Math.max(S.best||0,ok);save();const rep=[...new Set(mal)].sort();
+  return marco('Examen del capítulo 1',0,0,`<h2>${ok} de ${EX.length}</h2><p>${rep.length?'Esto es lo que conviene repasar:':'Todo correcto. Dominas las bases del capítulo.'}</p><div class="row">${rep.map(x=>`<a class="btn" href="#leccion-${x+1}">${x+1}. ${L[x].n}</a>`).join('')}<a class="btn main" href="#inicio">Volver al mapa</a></div><p style="margin-top:22px">¿Quieres ir más lejos? En <a href="https://www.youtube.com/@LaRazonDelAzar">La Razón del Azar</a> hay series animadas de varianza y de transformaciones de variables aleatorias.</p>`)}
+ const q=EX[i];let r=null;marco('Examen del capítulo 1',i,EX.length,`<h2>Pregunta ${i+1}</h2><p>${q.b}</p><div class="w"></div>`);
+ const txt=i==EX.length-1?'Ver resultado':'Continuar';boton(false);
+ q.w($('#paso .w'),b=>{r=b;boton(true,txt)});
+ $('#atras').disabled=true;sigue=()=>examen(i+1,ok+(r?1:0),r?mal:mal.concat(q.l));
+}
+function laboratorio(k=0){
+ const U=[['Una moneda'],['Dos monedas',MON2],['Un dado',{labels:[1,2,3,4,5,6],probs:Array(6).fill(1/6),tirar:()=>{const a=rnd(6);return[a,die(a+1)]},vacio:die(5)}],['Suma de dos dados',SUMA],['El mayor de dos dados',{labels:[1,2,3,4,5,6],probs:[1,3,5,7,9,11].map(x=>x/36),tirar:()=>{const a=rnd(6),b=rnd(6);return[Math.max(a,b),die(a+1)+die(b+1,AZ)]},vacio:die(2)+die(6,AZ)}],['Dado cargado']];
+ marco('Laboratorio',0,0,`<h2>Laboratorio</h2><p>Elige un experimento. Antes de tirar, intenta adivinar la forma de las barras.</p><div class="row seg">${U.map((u,i)=>`<button data-u="${i}" aria-pressed="${i==k}">${u[0]}</button>`).join('')}</div><div class="w"></div>`);
+ $('#paso .seg').onclick=e=>{const b=e.target.closest('[data-u]');if(b)laboratorio(+b.dataset.u)};
+ const w=$('#paso .w');k==0?moneda(w,()=>{}):k==5?cargado(w,()=>{}):barras(w,U[k][1]);
+}
+function ruta(){
+ const h=location.hash.slice(1),a=h.match(/^leccion-([1-5])$/),casa=!a&&h!='examen'&&h!='laboratorio';
+ $('#inicio').hidden=!casa;$('#vista').hidden=casa;
+ if(casa){estado();window.scrollTo(0,0)}else if(a)leccion(a[1]-1,Math.min(S.step[a[1]-1]||0,L[a[1]-1].s.length-1));else h=='examen'?examen():laboratorio();
+}
+window.addEventListener('hashchange',ruta);
+barras($('#heroSim'),{...SUMA,hero:1,btn:[1,100],inicio:120});
+ruta();
+}
+</script>
+</body>
+</html>
